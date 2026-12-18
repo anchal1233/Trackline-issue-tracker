@@ -1,0 +1,328 @@
+{
+  "issues": [
+    {
+      "id": "1",
+      "title": "Login button unresponsive on mobile",
+      "description": "Tapping the button does nothing on iOS Safari due to overlapping fixed footer container.",
+      "status": "open",
+      "priority": "high",
+      "assignee": "Priya Nair",
+      "createdAt": "2026-12-18T09:15:00Z"
+    },
+    {
+      "id": "2",
+      "title": "Fix OAuth2 token refresh race condition",
+      "description": "Concurrent 401 responses trigger multiple refresh calls and invalidate the active session.",
+      "status": "in_progress",
+      "priority": "high",
+      "assignee": "Anchal Gautam",
+      "createdAt": "2026-12-17T16:40:00Z"
+    },
+    {
+      "id": "3",
+      "title": "Resolve CSV export encoding issue for UTF-8 characters",
+      "description": "Exported CSV reports show garbled characters in Excel on Windows because the UTF-8 BOM header is missing.",
+      "status": "done",
+      "priority": "low",
+      "assignee": "Marcus Chen",
+      "createdAt": "2026-12-16T11:20:00Z"
+    },
+    {
+      "id": "4",
+      "title": "Implement rate limiting middleware on public webhook endpoint",
+      "description": "Add sliding-window rate limiting (100 req/min per IP) and return standard Retry-After headers.",
+      "status": "open",
+      "priority": "high",
+      "assignee": "Elena Rostova",
+      "createdAt": "2026-12-15T14:05:00Z"
+    },
+    {
+      "id": "5",
+      "title": "Refactor notification bell dropdown for mobile viewports",
+      "description": "On 360px screens, the notification popover overflows past the right edge of the viewport.",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee": "David Kim",
+      "createdAt": "2026-12-14T10:30:00Z"
+    },
+    {
+      "id": "6",
+      "title": "Upgrade Next.js and Vitest to latest patch releases",
+      "description": "Address minor advisories in dev dependencies and verify all unit tests pass.",
+      "status": "done",
+      "priority": "low",
+      "assignee": "Anchal Gautam",
+      "createdAt": "2026-12-13T08:50:00Z"
+    },
+    {
+      "id": "7",
+      "title": "Investigate memory leak in real-time activity feed listener",
+      "description": "WebSocket listeners are not unsubscribed when switching tabs, causing duplicate notifications.",
+      "status": "open",
+      "priority": "high",
+      "assignee": "Sarah Jenkins",
+      "createdAt": "2026-12-12T17:10:00Z"
+    },
+    {
+      "id": "8",
+      "title": "Add empty state illustration on archived sprints page",
+      "description": "Display a helpful message and link back to active sprints when a workspace has zero archived sprints.",
+      "status": "done",
+      "priority": "low",
+      "assignee": "Priya Nair",
+      "createdAt": "2026-12-11T13:25:00Z"
+    },
+    {
+      "id": "9",
+      "title": "Support bulk status updates from issue selection toolbar",
+      "description": "Allow team leads to select multiple rows via checkboxes and transition their status in one batch.",
+      "status": "open",
+      "priority": "medium",
+      "assignee": "Marcus Chen",
+      "createdAt": "2026-12-10T15:45:00Z"
+    },
+    {
+      "id": "10",
+      "title": "Fix broken pagination reset when changing search query",
+      "description": "Changing the filter term keeps the user on page 4 and renders an empty list instead of resetting to page 1.",
+      "status": "in_progress",
+      "priority": "high",
+      "assignee": "David Kim",
+      "createdAt": "2026-12-09T09:00:00Z"
+    },
+    {
+      "id": "11",
+      "title": "Improve contrast ratio on secondary muted badge labels",
+      "description": "WCAG AA audit flagged light gray badge text on slate-100 backgrounds. Darken text to slate-700.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "Elena Rostova",
+      "createdAt": "2026-12-08T12:15:00Z"
+    },
+    {
+      "id": "12",
+      "title": "Add confirmation dialog before deleting custom workflow rule",
+      "description": "Prevent accidental deletion of automation rules by requiring explicit confirmation.",
+      "status": "open",
+      "priority": "low",
+      "assignee": "Sarah Jenkins",
+      "createdAt": "2026-12-07T18:30:00Z"
+    },
+    {
+      "id": "13",
+      "title": "Cache user avatar thumbnails with immutable cache headers",
+      "description": "Reduce redundant CDN requests by serving hashed avatar URLs with max-age=31536000.",
+      "status": "done",
+      "priority": "low",
+      "assignee": "Liam O'Connor",
+      "createdAt": "2026-12-06T11:00:00Z"
+    },
+    {
+      "id": "14",
+      "title": "Fix Safari date picker layout shift in Safari 18",
+      "description": "Native date input stretches beyond its flex container in Safari 18. Apply min-w-0.",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee": "Anchal Gautam",
+      "createdAt": "2026-12-05T14:50:00Z"
+    },
+    {
+      "id": "15",
+      "title": "Database migration fails when issue description contains emojis",
+      "description": "Ensure staging column uses utf8mb4_unicode_ci so 4-byte Unicode characters save cleanly.",
+      "status": "open",
+      "priority": "high",
+      "assignee": "Marcus Chen",
+      "createdAt": "2026-12-04T07:40:00Z"
+    },
+    {
+      "id": "16",
+      "title": "Add ARIA live region announcements for toast notifications",
+      "description": "Screen readers should announce success and error banners automatically using role=status.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "Priya Nair",
+      "createdAt": "2026-12-03T16:20:00Z"
+    },
+    {
+      "id": "17",
+      "title": "Optimize dashboard summary query to avoid full table scan",
+      "description": "Add composite index on (status, priority, created_at) to cut p95 query latency under 25ms.",
+      "status": "in_progress",
+      "priority": "high",
+      "assignee": "Elena Rostova",
+      "createdAt": "2026-12-02T10:10:00Z"
+    },
+    {
+      "id": "18",
+      "title": "Allow filtering issues by unassigned status",
+      "description": "Include an Unassigned option in the assignee filter dropdown so triage managers can spot orphaned tickets.",
+      "status": "open",
+      "priority": "medium",
+      "assignee": "David Kim",
+      "createdAt": "2026-12-01T13:55:00Z"
+    },
+    {
+      "id": "19",
+      "title": "Fix double-submit when pressing Enter twice on create form",
+      "description": "Disable submit button immediately on first form submission until the API request settles.",
+      "status": "done",
+      "priority": "high",
+      "assignee": "Anchal Gautam",
+      "createdAt": "2026-11-30T09:30:00Z"
+    },
+    {
+      "id": "20",
+      "title": "Standardize ISO-8601 timestamp formatting across API responses",
+      "description": "Normalize all timestamps to UTC ISO-8601 strings across legacy and v2 endpoints.",
+      "status": "open",
+      "priority": "medium",
+      "assignee": "Liam O'Connor",
+      "createdAt": "2026-11-29T15:05:00Z"
+    },
+    {
+      "id": "21",
+      "title": "Add unit tests for optimistic rollback on network timeout",
+      "description": "Verify that when PATCH /issues/:id fails, the UI reverts to the previous status and displays an alert.",
+      "status": "in_progress",
+      "priority": "high",
+      "assignee": "Sarah Jenkins",
+      "createdAt": "2026-11-28T11:45:00Z"
+    },
+    {
+      "id": "22",
+      "title": "Clean up unused legacy CSS variables from theme stylesheet",
+      "description": "Remove deprecated --tl-legacy-* tokens replaced by Tailwind design tokens.",
+      "status": "done",
+      "priority": "low",
+      "assignee": "David Kim",
+      "createdAt": "2026-11-27T17:00:00Z"
+    },
+    {
+      "id": "23",
+      "title": "Handle 404 gracefully when navigating to deleted issue URL",
+      "description": "Show a clear Issue Not Found card with a link back to /issues instead of crashing.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "Priya Nair",
+      "createdAt": "2026-11-26T08:25:00Z"
+    },
+    {
+      "id": "24",
+      "title": "Implement high-contrast focus rings for keyboard navigation",
+      "description": "Ensure every interactive button, link, and form control displays a visible 2px focus-visible ring.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "Marcus Chen",
+      "createdAt": "2026-11-25T14:15:00Z"
+    },
+    {
+      "id": "25",
+      "title": "Add Slack webhook integration for high-priority issue creation",
+      "description": "Post a formatted summary message to #triage-alerts whenever a high-priority issue is created.",
+      "status": "open",
+      "priority": "low",
+      "assignee": "Elena Rostova",
+      "createdAt": "2026-11-24T12:40:00Z"
+    },
+    {
+      "id": "26",
+      "title": "Fix race condition in debounced search input on fast clear",
+      "description": "Clearing the search box right after typing can resolve an older stale search state if not cancelled.",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee": "Anchal Gautam",
+      "createdAt": "2026-11-23T16:10:00Z"
+    },
+    {
+      "id": "27",
+      "title": "Prevent horizontal scroll on 360px mobile issue detail page",
+      "description": "Long unbroken URLs inside issue descriptions caused horizontal overflow on narrow mobile screens.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "Liam O'Connor",
+      "createdAt": "2026-11-22T09:50:00Z"
+    },
+    {
+      "id": "28",
+      "title": "Add retry button to dashboard error banner when API is offline",
+      "description": "Users should be able to recover from temporary backend downtime without reloading the browser tab.",
+      "status": "done",
+      "priority": "high",
+      "assignee": "Sarah Jenkins",
+      "createdAt": "2026-11-21T13:35:00Z"
+    },
+    {
+      "id": "29",
+      "title": "Support Markdown code blocks in issue description preview",
+      "description": "Render fenced code blocks with monospace font and subtle background shading on the detail page.",
+      "status": "open",
+      "priority": "low",
+      "assignee": "Priya Nair",
+      "createdAt": "2026-11-20T10:20:00Z"
+    },
+    {
+      "id": "30",
+      "title": "Audit and remove unused npm packages from lockfile",
+      "description": "Trim bundle size and speed up CI installs by pruning obsolete test utilities.",
+      "status": "open",
+      "priority": "low",
+      "assignee": "Marcus Chen",
+      "createdAt": "2026-11-19T18:05:00Z"
+    },
+    {
+      "id": "31",
+      "title": "Validate title length bounds between 5 and 80 characters",
+      "description": "Show inline field validation errors before submitting if title is empty, < 5 chars, or > 80 chars.",
+      "status": "done",
+      "priority": "high",
+      "assignee": "Anchal Gautam",
+      "createdAt": "2026-11-18T11:30:00Z"
+    },
+    {
+      "id": "32",
+      "title": "Sync active dashboard filters with URL search parameters",
+      "description": "Preserve search query, status, priority, and sort order in the URL so shared links match.",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee": "David Kim",
+      "createdAt": "2026-11-17T14:45:00Z"
+    },
+    {
+      "id": "33",
+      "title": "Add keyboard shortcut '/' to focus dashboard search input",
+      "description": "Allow power users to jump directly to the search bar when no text input is currently focused.",
+      "status": "open",
+      "priority": "low",
+      "assignee": "Liam O'Connor",
+      "createdAt": "2026-11-16T09:10:00Z"
+    },
+    {
+      "id": "34",
+      "title": "Fix intermittent 500 error when assignee field is left blank",
+      "description": "Normalize empty assignee strings to 'Unassigned' before persisting issue payloads.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "Elena Rostova",
+      "createdAt": "2026-11-15T15:25:00Z"
+    },
+    {
+      "id": "35",
+      "title": "Display formatted creation dates in issue table",
+      "description": "Format ISO timestamps into clean, scannable dates with full timestamp tooltip.",
+      "status": "done",
+      "priority": "low",
+      "assignee": "Sarah Jenkins",
+      "createdAt": "2026-11-14T08:00:00Z"
+    },
+    {
+      "id": "36",
+      "title": "Add integration test for editing an existing issue end-to-end",
+      "description": "Ensure /issues/[id]/edit pre-populates all form fields, validates edits, and persists updates.",
+      "status": "open",
+      "priority": "high",
+      "assignee": "Anchal Gautam",
+      "createdAt": "2026-11-13T17:40:00Z"
+    }
+  ]
+}
