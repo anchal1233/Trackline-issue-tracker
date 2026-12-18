@@ -1,153 +1,94 @@
-# Trackline — Issue Tracker
+# Trackline
 
-A clean, responsive, and accessible Issue Tracker built with **Next.js (App Router)**, **JavaScript (ES6+)**, **React**, **Tailwind CSS**, **Axios**, and **json-server**.
+Trackline is a lightweight issue tracker for engineering teams, built with Next.js (App Router), JavaScript, Tailwind CSS, and `json-server`.
 
----
+## What's Inside
 
-## 1. Project Overview
+- **Framework:** Next.js 15 (App Router, ES6+ JavaScript)
+- **UI & Styling:** React 18, Tailwind CSS v4, Lucide icons
+- **Data & Mock Backend:** Axios + `json-server` backed by `db.json`
+- **Testing:** Vitest, React Testing Library, `@testing-library/user-event`, `@vitest/coverage-v8`
 
-Trackline enables engineering teams to view, search, filter, sort, create, inspect, and update issues through a modern SaaS-style interface backed by a persistent mock REST API (`db.json`).
+## Getting Started
 
----
-
-## 2. Technology Stack
-
-- **Framework:** Next.js 15 (App Router, JavaScript only — no TypeScript)
-- **UI Library:** React 18
-- **Styling:** Tailwind CSS v4
-- **HTTP Client:** Axios
-- **Icons:** Lucide React
-- **Mock REST API:** `json-server` (`db.json`)
-- **Testing:** Vitest, React Testing Library, `@testing-library/jest-dom`, `@testing-library/user-event`, `@vitest/coverage-v8`
-
----
-
-## 3. Installation Instructions
-
-### Prerequisites
-- Node.js 18+ (tested on Node v22.12.0)
-- npm 9+
+Make sure you have Node.js 18+ and npm installed, then install dependencies:
 
 ```bash
 npm install
 ```
 
----
+No `.env` setup is needed for local development. `next.config.mjs` rewrites `/api/*` requests to `http://localhost:3001/*` where `json-server` runs (you can still override the base URL via `NEXT_PUBLIC_API_URL` if needed).
 
-## 4. Setup Instructions
+### Running the App
 
-No environment variables are required for local development. `next.config.mjs` proxies `/api/*` requests directly to `http://localhost:3001/*` (where `json-server` runs), and `src/lib/api.js` supports an optional `NEXT_PUBLIC_API_URL` override if needed.
-
----
-
-## 5. One-Command Startup Instructions
-
-Start both the `json-server` mock API (port `3001`) and the Next.js development server (port `3000`) concurrently:
+Start both the Next.js frontend and the `json-server` mock API with a single command:
 
 ```bash
 npm run dev
 ```
 
-- **Frontend:** `http://localhost:3000`
-- **Mock API:** `http://localhost:3001/issues`
+Once both processes are up:
+- App: `http://localhost:3000`
+- Mock API: `http://localhost:3001/issues`
 
----
+## Features
 
-## 6. Implemented Features
+- **Dashboard (`/issues`):** Shows Total, Open, In Progress, and Done counts, plus loading, empty, and error states (with a Retry button if the API is unreachable).
+- **Search, Filters & Sorting:** Live title search debounced by 300ms (filtered locally so typing doesn't spam the API), combined status and priority filters, sorting by created date or priority, and URL query param sync (`?q=...&status=...&priority=...&sortBy=...&sortOrder=...`).
+- **Quick Status Updates:** Inline status dropdowns update the UI optimistically and roll back to the previous status with an error banner if the `PATCH` request fails.
+- **Issue Details (`/issues/[id]`):** Loads a single issue by ID, works on direct page refresh, and handles missing IDs or failed requests cleanly.
+- **Create & Edit (`/issues/new`, `/issues/[id]/edit`):** Both pages share a single `IssueForm` component with inline validation (title required, 5–80 characters; description optional, up to 500 characters) and disabled submit state while saving.
+- **Responsive & Accessible:** Uses a sidebar + table layout on desktop (`1280px+`) and switches to touch-friendly cards on mobile (`360px`) without horizontal scrolling. All inputs have explicit labels, interactive elements use native `<button>`/`<a>` tags with visible focus rings, and no clickable `<div>`s are used.
 
-- **Dashboard (`/issues`):**
-  - Summary statistics cards: Total, Open, In Progress, and Done issues.
-  - Responsive layout: semantic data table on desktop (`1280px+`) and touch-friendly issue cards on mobile (`360px`) with no horizontal overflow.
-  - Quick inline status selector with **optimistic UI updates** and automatic **rollback + error banner** if the `PATCH` request fails.
-  - Dedicated `LoadingState`, `EmptyState`, and `ErrorState` (with a working **Retry** button).
-- **Search, Filters & Sorting:**
-  - Title search with **300ms debounce** (filters locally over fetched issues; no API request per keypress).
-  - Combined Status (`All`, `Open`, `In Progress`, `Done`) and Priority (`All`, `High`, `Medium`, `Low`) filters.
-  - Sort by Created Date (newest/oldest first) or Priority (high-to-low / low-to-high).
-  - Clear filters button.
-  - **URL query parameter synchronization** (`?q=...&status=...&priority=...&sortBy=...&sortOrder=...`).
-- **Issue Details (`/issues/[id]`):**
-  - Fetches issue by ID from the mock API, works on direct browser refresh, displays full metadata, and handles invalid/missing IDs and API errors gracefully.
-- **Create & Edit Issue (`/issues/new`, `/issues/[id]/edit`):**
-  - Reuses the single `IssueForm` component.
-  - Field-level validation: Title required (5–80 characters), Description optional (max 500 characters).
-  - Save button disabled while submitting, with inline error/success feedback.
-- **Accessibility:**
-  - Semantic HTML (`aside`, `header`, `nav`, `main`, `table`, `article`, `section`, `ul`/`li`).
-  - Explicit `<label>` associations for all inputs and selects, visible `focus-visible` rings, and zero clickable `<div>` elements.
+## Routes
 
----
+- `/` — redirects to `/issues`
+- `/issues` — main dashboard
+- `/issues/new` — create a new issue
+- `/issues/[id]` — issue details
+- `/issues/[id]/edit` — edit an existing issue
 
-## 7. Available Routes
+## Mock API
 
-| Route | Description |
-| --- | --- |
-| `/` | Redirects to `/issues` |
-| `/issues` | Main issue dashboard |
-| `/issues/new` | Create a new issue |
-| `/issues/[id]` | Issue details view |
-| `/issues/[id]/edit` | Edit an existing issue |
+`db.json` holds 36 sample issues. `json-server --watch db.json --port 3001` exposes `GET /issues`, `GET /issues/:id`, `POST /issues`, `PUT /issues/:id`, and `PATCH /issues/:id`, persisting any changes directly back to `db.json`.
 
----
+## Testing & Coverage
 
-## 8. Mock API Details
+Run the unit tests:
 
-- `db.json` at the repository root contains **36 realistic issue records**.
-- `json-server --watch db.json --port 3001` serves `GET /issues`, `GET /issues/:id`, `POST /issues`, `PUT /issues/:id`, and `PATCH /issues/:id`.
-- Changes persist directly to `db.json`.
-
----
-
-## 9. Testing Commands
-
-Run the unit test suite:
 ```bash
 npm run test
 ```
 
-Run tests with coverage reporting:
+Run tests with coverage:
+
 ```bash
 npm run test:coverage
 ```
 
----
+Saved reports in the repository:
+- Test output: `test-results/test-output.txt`
+- Coverage summary output: `test-results/coverage-output.txt`
+- HTML & JSON coverage report: `coverage/index.html` and `coverage/coverage-summary.json`
 
-## 10. Test Output & Coverage Report Location
+## Assumptions & Trade-offs
 
-- **Test output:** `test-results/test-output.txt`
-- **Coverage output:** `test-results/coverage-output.txt`
-- **Coverage report (HTML & JSON summary):** `coverage/index.html` and `coverage/coverage-summary.json`
+- **Local filtering and sorting:** Fetching `/issues` once and filtering in `src/utils/issueFilters.js` keeps search snappy and avoids extra API requests per keystroke. For a much larger dataset, I'd move filtering and pagination to the server.
+- **API proxy in `next.config.mjs`:** Routing `/api/*` through Next.js avoids CORS headaches in local dev and keeps `src/lib/api.js` clean.
+- **Scoped optimistic rollback:** `useIssues` stores only the changed issue's previous status before sending `PATCH`, so a failed update reverts just that item without clobbering other UI state.
 
----
+## Intentionally Left Out
 
-## 11. Assumptions & Technical Trade-offs
+- **Issue deletion & comments:** Kept out of scope to stay focused on the core CRUD, filtering, and optimistic update flows within the 2-hour window.
+- **Server-side pagination:** With 36 records in `db.json`, rendering the filtered list directly is fast enough.
+- **Authentication:** Not needed for a single-workspace mock API.
 
-1. **Client-Side Filtering & Sorting:**
-   - The dashboard fetches `/issues` once and executes debounced search, status/priority filtering, and sorting locally via pure utility functions (`src/utils/issueFilters.js`).
-   - *Trade-off:* Eliminates per-keypress network requests and keeps filtering logic deterministic and easy to unit test. For larger datasets, server-side pagination and query filtering would be introduced.
-2. **Next.js API Rewrite (`/api/*` -> `http://localhost:3001/*`):**
-   - Prevents CORS configuration issues during local development while keeping API paths clean in `src/lib/api.js`.
-3. **Optimistic Status Rollback:**
-   - `useIssues` captures the issue's previous status before applying the optimistic state update, restoring only that issue if `PATCH /issues/:id` fails.
+## Next Steps
 
----
+- Add pagination or row virtualization for larger issue counts.
+- Add Playwright end-to-end tests against a running `json-server` instance.
+- Add a delete confirmation modal and toast notifications.
 
-## 12. Features Not Implemented & Reasons
-
-- **Issue Deletion & Comments:** Not part of the assessment scope; omitted to keep the implementation focused within the 2-hour window.
-- **Server-Side Pagination:** With 36 issues in `db.json`, rendering all matching items keeps filtering and sorting instantaneous.
-- **Authentication:** Out of scope for a single-workspace mock REST API assessment.
-
----
-
-## 13. What Could Be Improved Next
-
-- Add pagination or virtualized rows when issue counts scale into the hundreds or thousands.
-- Add end-to-end tests with Playwright against a running `json-server` instance.
-- Add a delete confirmation modal and toast notification queue.
-
----
-
-## 14. AI Usage Disclosure
+## AI Usage Disclosure
 
 Antigravity AI was used for scaffolding, implementation assistance, testing, and debugging.
